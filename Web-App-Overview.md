@@ -2,33 +2,34 @@
 
 StockManagement.sln  
 │  
-├── StockManagement.API  
-│   ├── Controllers/  
-│   ├── Middlewares/  
-│   ├── Extensions/  
-│   └── Program.cs  
+├── src/  
+│   ├── Modules/  
+│   │   ├── Polisher/  
+│   │   │   ├── Domain/  
+│   │   │   ├── Application/  
+│   │   │   ├── Infrastructure/  
+│   │   │   └── API/  
+│   │   ├── BagType/  
+│   │   │   ├── Domain/  
+│   │   │   ├── Application/  
+│   │   │   ├── Infrastructure/  
+│   │   │   └── API/  
+│   │   └── MaterialEntry/  
+│   │       ├── Domain/  
+│   │       ├── Application/  
+│   │       ├── Infrastructure/  
+│   │       └── API/  
 │  
-├── StockManagement.Application  
-│   ├── Features/  
-│   ├── Interfaces/  
-│   └── DTOs/  
-│  
-├── StockManagement.Domain  
-│   ├── Entities/  
-│   ├── ValueObjects/  
-│   └── Events/  
-│  
-├── StockManagement.Infrastructure  
-│   ├── Logging/  
-│   └── Services/  
-│  
-├── StockManagement.Persistence  
-│   ├── Contexts/  
-│   ├── Configurations/  
-│   ├── Migrations/  
-│  
-└── StockManagement.Shared  
+├── BuildingBlocks/  
+│   ├── SharedKernel/  
 │   └── Common/  
+│  
+├── StockManagement.API/            # Composition root  
+│   ├── Program.cs  
+│   ├── Middleware/  
+│   └── Configuration/  
+
+
 
 
 ✅ Technologies & Tools
