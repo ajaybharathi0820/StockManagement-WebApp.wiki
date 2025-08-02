@@ -5,31 +5,39 @@ StockManagement.sln
 ├── src/  
 │   ├── Modules/  
 │   │   ├── Polisher/  
-│   │   │   ├── Domain/  
-│   │   │   ├── Application/  
-│   │   │   ├── Infrastructure/  
-│   │   │   └── API/  
+│   │   │   ├── Polisher.Domain/  
+│   │   │   ├── Polisher.Application/  
+│   │   │   ├── Polisher.Infrastructure/  
+│   │   │   └── Polisher.API/  
 │   │   ├── BagType/  
-│   │   │   ├── Domain/  
-│   │   │   ├── Application/  
-│   │   │   ├── Infrastructure/  
-│   │   │   └── API/  
-│   │   └── MaterialEntry/  
-│   │       ├── Domain/  
-│   │       ├── Application/  
-│   │       ├── Infrastructure/  
-│   │       └── API/  
-│  
-├── BuildingBlocks/  
-│   ├── SharedKernel/  
-│   └── Common/  
-│  
-├── StockManagement.API/            # Composition root  
-│   ├── Program.cs  
-│   ├── Middleware/  
-│   └── Configuration/  
-
-
+│   │   │   ├── BagType.Domain/  
+│   │   │   ├── BagType.Application/  
+│   │   │   ├── BagType.Infrastructure/  
+│   │   │   └── BagType.API/  
+│   │   ├── Item/  
+│   │   │   ├── Item.Domain/  
+│   │   │   ├── Item.Application/  
+│   │   │   ├── Item.Infrastructure/  
+│   │   │   └── Item.API/  
+│   │   └── ... other modules ...  
+│   │  
+│   ├── Identity/  
+│   │   ├── Identity.Domain/  
+│   │   ├── Identity.Application/  
+│   │   ├── Identity.Infrastructure/  
+│   │   └── Identity.API/  
+│   │  
+│   ├── BuildingBlocks/  
+│   │   ├── SharedKernel/         # Common base entities, interfaces, abstractions  
+│   │   └── Common/               # Utilities, constants, exceptions, etc.  
+│   │  
+│   └── StockManagement.API/      # Composition Root / Entry Point (Hosting layer)  
+│       ├── Program.cs  
+│       ├── appsettings.json  
+│       └── Middlewares/  
+│           └── ExceptionHandlingMiddleware.cs  
+  
+  
 
 
 ✅ Technologies & Tools
@@ -44,66 +52,50 @@ StockManagement.sln
 * Serilog or ILogger
 * xUnit for Testing
 
-**1.Create the solution and projects:**
+**Setup - Solution**
 
-dotnet new sln -n StockManagement
+# Step 1: Create the root folder and solution  
+mkdir StockManagement  
+cd StockManagement  
+dotnet new sln -n StockManagement  
 
-cd StockManagement
+# Step 2: Create Polisher Module  
+mkdir -p src/Modules/Polisher  
+dotnet new classlib -n Polisher.Domain -o src/Modules/Polisher/Polisher.Domain  
+dotnet new classlib -n Polisher.Application -o src/Modules/Polisher/Polisher.Application  
+dotnet new classlib -n Polisher.Infrastructure -o src/Modules/Polisher/Polisher.Infrastructure  
+dotnet new webapi -n Polisher.API -o src/Modules/Polisher/Polisher.API --no-https  
 
-dotnet new webapi -n StockManagement.API
+# Step 3: Add to solution  
+dotnet sln add src/Modules/Polisher/*/*.csproj  
 
-dotnet new classlib -n StockManagement.Application
+# Step 4: Add references  
+dotnet add src/Modules/Polisher/Polisher.Application reference src/Modules/Polisher/Polisher.Domain  
+dotnet add src/Modules/Polisher/Polisher.Infrastructure reference src/Modules/Polisher/Polisher.Application  
+dotnet add src/Modules/Polisher/Polisher.Infrastructure reference src/Modules/Polisher/Polisher.Domain  
+dotnet add src/Modules/Polisher/Polisher.API reference src/Modules/Polisher/Polisher.Application  
+dotnet add src/Modules/Polisher/Polisher.API reference src/Modules/Polisher/Polisher.Infrastructure  
 
-dotnet new classlib -n StockManagement.Domain
+# Step 5: Identity Module  
+mkdir -p src/Identity  
+dotnet new classlib -n Identity.Domain -o src/Identity/Identity.Domain  
+dotnet new classlib -n Identity.Application -o src/Identity/Identity.Application  
+dotnet new classlib -n Identity.Infrastructure -o src/Identity/Identity.Infrastructure  
+dotnet new webapi -n Identity.API -o src/Identity/Identity.API --no-https  
 
-dotnet new classlib -n StockManagement.Infrastructure
+dotnet sln add src/Identity/*/*.csproj  
+dotnet add src/Identity/Identity.Application reference src/Identity/Identity.Domain  
+dotnet add src/Identity/Identity.Infrastructure reference src/Identity/Identity.Application  
+dotnet add src/Identity/Identity.Infrastructure reference src/Identity/Identity.Domain  
+dotnet add src/Identity/Identity.API reference src/Identity/Identity.Application  
+dotnet add src/Identity/Identity.API reference src/Identity/Identity.Infrastructure  
 
-dotnet new classlib -n StockManagement.Persistence
+# Step 6: Shared Kernel & Common  
+mkdir -p src/BuildingBlocks  
+dotnet new classlib -n SharedKernel -o src/BuildingBlocks/SharedKernel  
+dotnet new classlib -n Common -o src/BuildingBlocks/Common  
+dotnet sln add src/BuildingBlocks/*/*.csproj  
 
-dotnet new classlib -n StockManagement.Shared
-
-dotnet sln add StockManagement.API
-
-dotnet sln add StockManagement.Application
-
-dotnet sln add StockManagement.Domain
-
-dotnet sln add StockManagement.Infrastructure
-
-dotnet sln add StockManagement.Persistence
-
-dotnet sln add StockManagement.Shared
-
-
-**2.Set up project references:**
-
-dotnet add StockManagement.API reference StockManagement.Application
-
-dotnet add StockManagement.API reference StockManagement.Infrastructure
-
-dotnet add StockManagement.API reference StockManagement.Persistence
-
-dotnet add StockManagement.Application reference StockManagement.Domain
-
-dotnet add StockManagement.Application reference StockManagement.Shared
-
-dotnet add StockManagement.Infrastructure reference StockManagement.Application
-
-dotnet add StockManagement.Infrastructure reference StockManagement.Shared
-
-dotnet add StockManagement.Infrastructure reference StockManagement.Domain
-
-dotnet add StockManagement.Persistence reference StockManagement.Domain
-
-dotnet add StockManagement.Persistence reference StockManagement.Application
-
-
-**3.Install necessary packages:**
-
-EF Core, AutoMapper, FluentValidation, Swashbuckle, Serilog, etc.
-
-
-
-
-
-
+# Step 7: Composition Root  
+dotnet new webapi -n StockManagement.API -o src/StockManagement.API --no-https  
+dotnet sln add src/StockManagement.API/StockManagement.API.csproj  
