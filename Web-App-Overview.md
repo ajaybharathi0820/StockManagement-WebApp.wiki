@@ -67,7 +67,7 @@ dotnet new classlib -n Polisher.Infrastructure -o src/Modules/Polisher/Polisher.
 dotnet new webapi -n Polisher.API -o src/Modules/Polisher/Polisher.API --no-https  
 
 # Step 3: Add to solution  
-dotnet sln add src/Modules/Polisher/*/*.csproj  
+dotnet sln add src/Modules/Polisher/Polisher.API/Polisher.API.csproj 
 
 # Step 4: Add references  
 dotnet add src/Modules/Polisher/Polisher.Application reference src/Modules/Polisher/Polisher.Domain  
@@ -83,7 +83,8 @@ dotnet new classlib -n Identity.Application -o src/Identity/Identity.Application
 dotnet new classlib -n Identity.Infrastructure -o src/Identity/Identity.Infrastructure  
 dotnet new webapi -n Identity.API -o src/Identity/Identity.API --no-https  
 
-dotnet sln add src/Identity/*/*.csproj  
+dotnet sln add src/Identity/Identity.API/Identity.API.csproj 
+ 
 dotnet add src/Identity/Identity.Application reference src/Identity/Identity.Domain  
 dotnet add src/Identity/Identity.Infrastructure reference src/Identity/Identity.Application  
 dotnet add src/Identity/Identity.Infrastructure reference src/Identity/Identity.Domain  
