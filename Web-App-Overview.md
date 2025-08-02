@@ -1,4 +1,35 @@
-Welcome to the StockManagement-WebApp wiki!
+✅ Solution Structure
+
+StockManagement.sln
+│
+├── StockManagement.API
+│   ├── Controllers/
+│   ├── Middlewares/
+│   ├── Extensions/
+│   └── Program.cs
+│
+├── StockManagement.Application
+│   ├── Features/
+│   ├── Interfaces/
+│   └── DTOs/
+│
+├── StockManagement.Domain
+│   ├── Entities/
+│   ├── ValueObjects/
+│   └── Events/
+│
+├── StockManagement.Infrastructure
+│   ├── Logging/
+│   └── Services/
+│
+├── StockManagement.Persistence
+│   ├── Contexts/
+│   ├── Configurations/
+│   ├── Migrations/
+│
+└── StockManagement.Shared
+    └── Common/
+
 
 ✅ Technologies & Tools
 
