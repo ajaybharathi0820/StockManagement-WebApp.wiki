@@ -12,14 +12,7 @@ Welcome to the StockManagement-WebApp wiki!
 * Serilog or ILogger
 * xUnit for Testing
 
-✅ Deployment Plan: Azure Setup (Prod + UAT)
 
-🔧 1. Architecture Overview
-Frontend: React (Vite) app
-
-Backend: .NET Web API (Clean Architecture + DDD)
-
-Database: SQL Server (Azure SQL DB)
 
 
 
