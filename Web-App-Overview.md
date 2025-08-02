@@ -43,7 +43,7 @@ StockManagement.sln
 * Serilog or ILogger
 * xUnit for Testing
 
-1.Create the solution and projects:
+**1.Create the solution and projects:**
 
 dotnet new sln -n StockManagement
 
@@ -73,29 +73,31 @@ dotnet sln add StockManagement.Persistence
 
 dotnet sln add StockManagement.Shared
 
-2.Set up project references:
+
+**2.Set up project references:**
 
 dotnet add StockManagement.API reference StockManagement.Application
-
-dotnet add StockManagement.Application reference StockManagement.Domain
-
-dotnet add StockManagement.Infrastructure reference StockManagement.Application
-
-dotnet add StockManagement.Infrastructure reference StockManagement.Domain
 
 dotnet add StockManagement.API reference StockManagement.Infrastructure
 
 dotnet add StockManagement.API reference StockManagement.Persistence
 
+dotnet add StockManagement.Application reference StockManagement.Domain
+
+dotnet add StockManagement.Application reference StockManagement.Shared
+
+dotnet add StockManagement.Infrastructure reference StockManagement.Application
+
+dotnet add StockManagement.Infrastructure reference StockManagement.Shared
+
+dotnet add StockManagement.Infrastructure reference StockManagement.Domain
+
 dotnet add StockManagement.Persistence reference StockManagement.Domain
 
 dotnet add StockManagement.Persistence reference StockManagement.Application
 
-dotnet add StockManagement.Application reference StockManagement.Shared
 
-dotnet add StockManagement.Infrastructure reference StockManagement.Shared
-
-3.Install necessary packages:
+**3.Install necessary packages:**
 
 EF Core, AutoMapper, FluentValidation, Swashbuckle, Serilog, etc.
 
