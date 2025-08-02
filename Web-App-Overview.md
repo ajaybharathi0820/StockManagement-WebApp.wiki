@@ -52,7 +52,7 @@ StockManagement.sln
 * Serilog or ILogger
 * xUnit for Testing
 
-**Setup - Solution**
+# Setup - Solution
 
 # Step 1: Create the root folder and solution  
 mkdir StockManagement  
