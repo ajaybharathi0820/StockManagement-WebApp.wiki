@@ -100,3 +100,9 @@ dotnet sln add src/BuildingBlocks/*/*.csproj
 # Step 7: Composition Root  
 dotnet new webapi -n StockManagement.API -o src/StockManagement.API --no-https  
 dotnet sln add src/StockManagement.API/StockManagement.API.csproj  
+
+
+## DB Migrations
+
+dotnet ef migrations add InitialCreate --project src/Modules/Polisher/Polisher.Infrastructure --startup-project src/StockManagement.API --output-dir Persistence/Migrations
+
