@@ -105,12 +105,12 @@ dotnet sln add src/StockManagement.API/StockManagement.API.csproj
 # DB Migrations
 
 ## Add initial migration for Polisher module
-.\Add-ModuleMigration.ps1 -ModuleName "Polisher" -MigrationName "InitialCreate"
+.\PSScripts\Add-ModuleMigration.ps1 -ModuleName "Polisher" -MigrationName "InitialCreate"
 
 ## Add later migration for Polisher
-.\Add-ModuleMigration.ps1 -ModuleName "Polisher" -MigrationName "AddEmailToPolisher"
+.\PSScripts\Add-ModuleMigration.ps1 -ModuleName "Polisher" -MigrationName "AddEmailToPolisher"
 
 ## Run migration for another module (future)
-.\Add-ModuleMigration.ps1 -ModuleName "Inventory" -MigrationName "InitialCreate"
+.\PSScripts\Add-ModuleMigration.ps1 -ModuleName "Inventory" -MigrationName "InitialCreate"
 
 
