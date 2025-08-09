@@ -102,7 +102,15 @@ dotnet new webapi -n StockManagement.API -o src/StockManagement.API --no-https
 dotnet sln add src/StockManagement.API/StockManagement.API.csproj  
 
 
-## DB Migrations
+# DB Migrations
 
-dotnet ef migrations add InitialCreate --project src/Modules/Polisher/Polisher.Infrastructure --startup-project src/StockManagement.API --output-dir Persistence/Migrations
+## Add initial migration for Polisher module
+.\Add-ModuleMigration.ps1 -ModuleName "Polisher" -MigrationName "InitialCreate"
+
+## Add later migration for Polisher
+.\Add-ModuleMigration.ps1 -ModuleName "Polisher" -MigrationName "AddEmailToPolisher"
+
+## Run migration for another module (future)
+.\Add-ModuleMigration.ps1 -ModuleName "Inventory" -MigrationName "InitialCreate"
+
 
