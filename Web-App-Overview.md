@@ -116,11 +116,26 @@ dotnet sln add src/StockManagement.API/StockManagement.API.csproj
 ## Remove the Last Migration
 dotnet ef migrations remove --project src/Modules/Polisher/Polisher.Infrastructure --startup-project src/StockManagement.API
 
+or
+
+.\PSScripts\Manage-ModuleMigrations.ps1 -Action RemoveLast -ModuleName "Polisher"
+
+
 ## Roll Back Database to a Previous Migration
 dotnet ef database update PreviousMigrationName --project src/Modules/Polisher/Polisher.Infrastructure --startup-project src/StockManagement.API
 
+or
+
+.\PSScripts\Manage-ModuleMigrations.ps1 -Action Rollback -ModuleName "Polisher" -TargetMigration "InitialCreate"
+
+
 ## Drop the Database Completely
 dotnet ef database drop --project src/Modules/Polisher/Polisher.Infrastructure --startup-project src/StockManagement.API
+
+or 
+
+.\PSScripts\Manage-ModuleMigrations.ps1 -Action DropDatabase -ModuleName "Polisher"
+
 
 
 
