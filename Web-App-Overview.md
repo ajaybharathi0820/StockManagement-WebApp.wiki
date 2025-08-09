@@ -113,4 +113,14 @@ dotnet sln add src/StockManagement.API/StockManagement.API.csproj
 ## Run migration for another module (future)
 .\PSScripts\Add-ModuleMigration.ps1 -ModuleName "Inventory" -MigrationName "InitialCreate"
 
+## Remove the Last Migration
+dotnet ef migrations remove --project src/Modules/Polisher/Polisher.Infrastructure --startup-project src/StockManagement.API
+
+## Roll Back Database to a Previous Migration
+dotnet ef database update PreviousMigrationName --project src/Modules/Polisher/Polisher.Infrastructure --startup-project src/StockManagement.API
+
+## Drop the Database Completely
+dotnet ef database drop --project src/Modules/Polisher/Polisher.Infrastructure --startup-project src/StockManagement.API
+
+
 
