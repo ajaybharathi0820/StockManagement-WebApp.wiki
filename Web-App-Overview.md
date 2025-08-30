@@ -104,8 +104,11 @@ dotnet sln add src/StockManagement.API/StockManagement.API.csproj
 
 # DB Migrations
 
+## Unblock execution policy
+Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope Process
+
 ## Add initial migration for Polisher module
-.\PSScripts\Add-ModuleMigration.ps1 -ModuleName "Polisher" -MigrationName "InitialCreate"
+.\PSScripts\Add-ModuleMigration.ps1 -ModuleName "Polisher" -MigrationName "InitialCreate" -DbContext "PolisherDbContext"
 
 ## Add later migration for Polisher
 .\PSScripts\Add-ModuleMigration.ps1 -ModuleName "Polisher" -MigrationName "AddEmailToPolisher"
